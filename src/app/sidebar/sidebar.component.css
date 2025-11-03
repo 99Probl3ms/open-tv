@@ -23,6 +23,7 @@
   gap: 30px;
   flex: 1;
   overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .toggle-button {
@@ -126,14 +127,13 @@
 }
 
 .sidebar-filters {
-  padding: 0 20px;
+  padding: 20px 15px 0 15px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding-top: 20px;
 }
 
 .filter-label {
   color: #6c757d;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -143,18 +143,25 @@
 .form-check {
   margin-bottom: 12px;
   padding-left: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .form-check-input {
-  margin-right: 10px;
+  margin-right: 0;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .form-check-label {
   color: #adb5bd;
-  font-size: 14px;
+  font-size: 13px;
   cursor: pointer;
   user-select: none;
+  line-height: 1.2;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 .form-check-input:checked {

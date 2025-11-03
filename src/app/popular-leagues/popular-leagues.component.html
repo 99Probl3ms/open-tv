@@ -1,0 +1,23 @@
+<div class="popular-leagues-section">
+  <h2 class="section-title">Favorites</h2>
+
+  <div class="leagues-grid">
+    <div
+      *ngFor="let league of popularLeagues"
+      class="league-card"
+      (click)="selectLeague(league)"
+      [attr.data-league-id]="league.id"
+      [title]="league.name">
+
+      <img
+        [src]="league.image"
+        [alt]="league.name"
+        class="league-icon"
+        (error)="$any($event.target).style.display='none'; $any($event.target).nextElementSibling.style.display='flex'"
+      />
+      <div class="league-icon placeholder" style="display: none;">
+        {{ league.name.charAt(0) }}
+      </div>
+    </div>
+  </div>
+</div>

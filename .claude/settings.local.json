@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx @angular/cli@latest update:*)",
+      "Bash(npm view:*)",
+      "Bash(npm install:*)",
+      "Bash(npx @angular/cli:*)",
+      "Bash(npx @angular/cli@latest generate @angular/core:standalone-migration --mode=prune-ng-modules)",
+      "Bash(code .)",
+      "Bash(git commit:*)",
+      "WebFetch(domain:angular.dev)",
+      "Bash(git add:*)",
+      "Bash(xargs -I {} sh -c 'echo \"\"\"\"File: {}\"\"\"\"; head -20 \"\"\"\"{}\"\"\"\"')",
+      "WebSearch",
+      "Bash(npx tailwindcss:*)",
+      "Bash(npm run build:*)",
+      "Bash(npx ng build:*)",
+      "Bash(git checkout:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

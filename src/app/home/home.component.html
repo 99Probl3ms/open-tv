@@ -9,15 +9,17 @@
   [chkSerie]="chkSerie"
   [filtersVisible]="filtersVisible()"
   [anyXtream]="anyXtream()"
+  [isVisible]="sidebarVisible"
   (viewModeChange)="switchMode($event)"
   (settingsClick)="openSettings()"
   (mediaTypeChange)="updateMediaTypes($event)"
   (chkLiveStreamChange)="chkLiveStream = $event"
   (chkMovieChange)="chkMovie = $event"
   (chkSerieChange)="chkSerie = $event"
+  (toggleSidebar)="toggleSidebar()"
 ></app-sidebar>
 
-<div class="mb-5 main-content">
+<div class="mb-5 main-content" [class.sidebar-collapsed]="!sidebarVisible">
   <div class="container-lg">
     <div class="row mb-3">
       <div class="mx-auto col-xl-6 col-lg-6 col-md-8 col-12">

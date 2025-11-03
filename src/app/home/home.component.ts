@@ -104,6 +104,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   readonly PAGE_SIZE = 36;
   channelsVisible = true;
   prevSearchValue: String = "";
+  sidebarVisible = true;
   loading = false;
   nodeStack: Stack = new Stack();
 
@@ -488,6 +489,10 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
 
   openSettings() {
     this.router.navigateByUrl("settings");
+  }
+
+  toggleSidebar() {
+    this.sidebarVisible = !this.sidebarVisible;
   }
 
   async nav(key: string) {

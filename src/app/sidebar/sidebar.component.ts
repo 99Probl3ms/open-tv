@@ -30,6 +30,7 @@ export class SidebarComponent {
   @Input() chkSerie = true;
   @Input() filtersVisible = false;
   @Input() anyXtream = false;
+  @Input() isVisible = true;
 
   @Output() viewModeChange = new EventEmitter<ViewMode>();
   @Output() settingsClick = new EventEmitter<void>();
@@ -37,6 +38,7 @@ export class SidebarComponent {
   @Output() chkLiveStreamChange = new EventEmitter<boolean>();
   @Output() chkMovieChange = new EventEmitter<boolean>();
   @Output() chkSerieChange = new EventEmitter<boolean>();
+  @Output() toggleSidebar = new EventEmitter<void>();
 
   readonly viewModeEnum = ViewMode;
   readonly mediaTypeEnum = MediaType;
@@ -47,6 +49,10 @@ export class SidebarComponent {
 
   openSettings() {
     this.settingsClick.emit();
+  }
+
+  onToggleSidebar() {
+    this.toggleSidebar.emit();
   }
 
   updateMediaType(mediaType: MediaType, checked: boolean) {

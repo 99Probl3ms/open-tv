@@ -1,6 +1,6 @@
 /* Main content layout with sidebar */
 .main-content {
-  margin-left: 220px;
+  margin-left: 250px;
   transition: margin-left 0.3s ease;
 }
 

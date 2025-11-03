@@ -44,6 +44,7 @@ import { ChannelTileComponent } from "../channel-tile/channel-tile.component";
 import { FormsModule } from "@angular/forms";
 import { SortButtonComponent } from "./sort-button/sort-button.component";
 import { NgIf, NgClass, NgFor } from "@angular/common";
+import { PopularLeaguesComponent } from "../popular-leagues/popular-leagues.component";
 
 @Component({
     selector: "app-home",
@@ -80,6 +81,7 @@ import { NgIf, NgClass, NgFor } from "@angular/common";
         FormsModule,
         NgFor,
         ChannelTileComponent,
+        PopularLeaguesComponent,
     ],
 })
 export class HomeComponent implements AfterViewInit, OnDestroy {

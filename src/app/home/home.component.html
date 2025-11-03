@@ -115,6 +115,8 @@
       </div>
     </div>
 
+    <app-popular-leagues *ngIf="filters?.view_type == viewModeEnum.Categories && !filters?.group_id"></app-popular-leagues>
+
     <div
       class="mb-3 d-flex align-items-center"
       *ngIf="

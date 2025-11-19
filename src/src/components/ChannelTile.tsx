@@ -1,16 +1,19 @@
 import { useState } from 'react';
 import type { Channel } from '@/types';
 import { MediaType } from '@/types';
-import { Play, Heart, Tv, Film, Clapperboard, MoreVertical } from 'lucide-react';
+import { Play, Heart, Tv, Film, Clapperboard, MoreVertical, FolderOpen, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface ChannelTileProps {
   channel: Channel;
+  onCategoryClick?: (groupId: number) => void;
 }
 
-export function ChannelTile({ channel }: ChannelTileProps) {
+export function ChannelTile({ channel, onCategoryClick }: ChannelTileProps) {
   const [imageError, setImageError] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+
+  const isCategory = channel.media_type === MediaType.group;
 
   const getMediaTypeIcon = () => {
     switch (channel.media_type) {
@@ -20,14 +23,20 @@ export function ChannelTile({ channel }: ChannelTileProps) {
         return <Film className="w-4 h-4" />;
       case MediaType.serie:
         return <Clapperboard className="w-4 h-4" />;
+      case MediaType.group:
+        return <FolderOpen className="w-4 h-4" />;
       default:
         return <Play className="w-4 h-4" />;
     }
   };
 
-  const handlePlay = () => {
-    // TODO: Implement play functionality
-    console.log('Playing channel:', channel.name);
+  const handleClick = () => {
+    if (isCategory && channel.id && onCategoryClick) {
+      onCategoryClick(channel.id);
+    } else {
+      // TODO: Implement play functionality
+      console.log('Playing channel:', channel.name);
+    }
   };
 
   return (
@@ -35,7 +44,7 @@ export function ChannelTile({ channel }: ChannelTileProps) {
       className="neo-card group cursor-pointer"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      onClick={handlePlay}
+      onClick={handleClick}
     >
       {/* Channel Image */}
       <div className="relative aspect-video bg-muted rounded-lg overflow-hidden mb-3">
@@ -62,7 +71,11 @@ export function ChannelTile({ channel }: ChannelTileProps) {
           )}
         >
           <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center shadow-lg">
-            <Play className="w-6 h-6 text-primary-foreground ml-1" fill="currentColor" />
+            {isCategory ? (
+              <ChevronRight className="w-6 h-6 text-primary-foreground" />
+            ) : (
+              <Play className="w-6 h-6 text-primary-foreground ml-1" fill="currentColor" />
+            )}
           </div>
         </div>
 
@@ -81,7 +94,9 @@ export function ChannelTile({ channel }: ChannelTileProps) {
               ? 'Live'
               : channel.media_type === MediaType.movie
               ? 'Movie'
-              : 'Series'}
+              : channel.media_type === MediaType.serie
+              ? 'Series'
+              : 'Category'}
           </span>
         </div>
       </div>

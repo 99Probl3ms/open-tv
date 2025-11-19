@@ -3,9 +3,10 @@
   "version": "1.8.3",
   "identifier": "dev.fredol.open-tv",
   "build": {
-    "frontendDist": "../dist/open-tv/browser",
-    "devUrl": "http://localhost:4200",
-    "beforeBuildCommand": "ng build --configuration=production"
+    "frontendDist": "../src/dist",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": "cd src && npm run dev",
+    "beforeBuildCommand": "cd src && npm run build"
   },
   "app": {
     "windows": [
@@ -19,7 +20,8 @@
       }
     ],
     "security": {
-      "csp": null
+      "csp": null,
+      "capabilities": ["default"]
     }
   },
   "bundle": {
